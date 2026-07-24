@@ -15,11 +15,32 @@ const server = http.createServer((req,res)=>{
    // downloading big file best way
 
 
-  const readableStream = fs.createReadStream('sample.txt')
+  //const readableStream = fs.createReadStream('sample.txt')
 
   // readablestream -> writablestream
 
-  readableStream.pipe(res)
+  //readableStream.pipe(res)
+
+  //coping big file bad way
+
+//   const file = fs.readFileSync('sample.txt')
+
+//   fs.writeFileSync("output.txt",file)
+
+
+// coping big file good way
+
+const readStream = fs.createReadStream('sample.txt')
+
+const writeStream = fs.createWriteStream('output.txt')
+
+readStream.on('data',(chunk)=>{
+    console.log("chunk: ",chunk)
+
+    writeStream.write(chunk)
+})
+
+  res.end()
 
 })
 
